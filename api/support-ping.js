@@ -10,6 +10,7 @@ module.exports = async (req, res) => {
   try {
     return res.json(await supportPing());
   } catch (e) {
-    return res.status(502).json({ error: "unavailable" });
+    console.error("support-ping:", e && e.message);
+    return res.status(502).json({ error: "unavailable", detail: String((e && e.message) || "").slice(0, 120) });
   }
 };
