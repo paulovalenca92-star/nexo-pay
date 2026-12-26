@@ -21,7 +21,7 @@ module.exports = async (req, res) => {
     const acc = await getDoc("accounts", accountId).catch(() => null);
     if (!acc || String(acc.email || "").toLowerCase() !== TEST_EMAIL) return res.status(403).json({ error: "plano de teste indisponível" });
   }
-  if(!payment_token||!customer||!customer.name||!customer.cpf||!customer.phone_number||!customer.birth||!billing_address||!billing_address.street||!billing_address.number||!billing_address.neighborhood||!billing_address.zipcode||!billing_address.city||!billing_address.state) return res.status(400).json({error:"Preencha os dados do cartão e do titular para continuar."});
+  if(!payment_token||!customer||!customer.name||!customer.cpf||!customer.email||!customer.phone_number||!customer.birth||!billing_address||!billing_address.street||!billing_address.number||!billing_address.neighborhood||!billing_address.zipcode||!billing_address.city||!billing_address.state) return res.status(400).json({error:"Preencha os dados do cartão e do titular para continuar."});
   try {
     const origin = "https://" + (req.headers["x-forwarded-host"] || req.headers.host);
     const r = await createTransparentSubscription({ accountId, email, tier: String(tier), origin, payment_token, customer, billing_address });
