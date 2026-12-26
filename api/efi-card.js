@@ -4,7 +4,7 @@ module.exports = async (req, res) => {
   cors(res);
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method === "GET") {
-    if(req.query&&req.query.config){const id=process.env.EFI_ACCOUNT_ID; if(!id)return res.status(503).json({error:"Identificador da conta Efí não configurado (EFI_ACCOUNT_ID)"}); return res.json({account_id:id,environment:"production"});}
+    if(req.query&&req.query.config){const id=String(process.env.EFI_ACCOUNT_ID||"").trim(); if(!id)return res.status(503).json({error:"Identificador da conta Efí não configurado (EFI_ACCOUNT_ID)"}); return res.json({account_id:id,environment:"production"});}
     const id = req.query && req.query.subscription_id;
     if (!id) return res.status(400).json({ error: "subscription_id" });
     try {
