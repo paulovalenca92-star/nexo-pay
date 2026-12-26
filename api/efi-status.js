@@ -6,6 +6,6 @@ module.exports = async (req, res) => {
   if (!txid) return res.status(400).json({ error: "txid" });
   try {
     const r = await efiConfirmPaid(txid);
-    return res.json({ status: r.paid ? "approved" : (r.status === "ATIVA" ? "pending" : String(r.status).toLowerCase()), efi_status: r.status });
+    return res.json({ status: r.paid && r.mapped !== false ? "approved" : (r.expired ? "expired" : ((r.status === "ATIVA" || r.paid) ? "pending" : String(r.status).toLowerCase())), efi_status: r.status });
   } catch (e) { return res.status(502).json({ error: String(e && e.message || e) }); }
 };
