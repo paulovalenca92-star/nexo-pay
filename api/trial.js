@@ -4,11 +4,16 @@
 // cadastro em massa com e-mails falsos.
 const { cors, getDoc } = require("../lib/efi");
 const { activateFreeTrial } = require("../lib/trial");
+const accessHandler = require("../lib/access-handler");
 
 module.exports = async (req, res) => {
   cors(res);
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "POST") return res.status(405).json({ error: "POST" });
+  // /api/access é reescrito para cá para respeitar o limite de 12 funções
+  // do plano Hobby; as ações de acesso têm autenticação própria no handler.
+  if (["resolveReferral", "createCompany", "employeePlanStatus"].includes(String((req.body || {}).action || "")))
+    return accessHandler(req, res);
   const idToken = String((req.body || {}).idToken || "");
   if (!idToken) return res.status(400).json({ error: "Entre na sua conta para ativar o teste grátis." });
   try {
