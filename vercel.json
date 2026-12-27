@@ -1,1 +1,1 @@
-{"functions": {"api/*.js": {"maxDuration": 30}}, "rewrites": [{"destination": "/api/efi-webhook", "source": "/api/efi-webhook/pix"}], "crons": [{"path": "/api/inatividade", "schedule": "0 6 * * *"}]}
+{"crons":[{"path":"/api/inatividade","schedule":"0 6 * * *"}],"functions":{"api/*.js":{"maxDuration":30}},"rewrites":[{"destination":"/api/efi-webhook","source":"/api/efi-webhook/pix"},{"destination":"/api/trial","source":"/api/access"}]}
