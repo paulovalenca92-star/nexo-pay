@@ -1,7 +1,7 @@
 // POST /api/proposta
 // { employees, quoteOnly:true } -> plano, faixa e total mensal, sem gravar nada.
 // { company, name, email, phone, employees, companies, message } ->
-// registra a proposta e coloca na fila de suporte para a equipe negociar.
+// registra a solicitação na fila de suporte.
 // A fórmula interna não sai daqui: a resposta traz plano, faixa e total.
 const { cors } = require("../lib/efi");
 const { quoteForEmployees, createProposal } = require("../lib/pricing");
@@ -30,13 +30,12 @@ module.exports = async (req, res) => {
     if (body.quoteOnly) {
       const quote = quoteForEmployees(body.employees);
       if (!quote)
-        return res.status(400).json({ error: "Informe a quantidade de funcionários (de 1 a 1000). Para mais de 1000, fale com nossa equipe." });
+        return res.status(400).json({ error: "Informe a quantidade de funcionários." });
       return res.json({
         employees: quote.employees,
         tier: quote.tier,
         planName: quote.planName,
         rangeLabel: quote.rangeLabel,
-        companiesLimit: quote.companies,
         amount: quote.amount,
         amountCents: quote.amountCents,
       });
