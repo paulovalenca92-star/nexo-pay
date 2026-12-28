@@ -1,8 +1,8 @@
 // POST /api/proposta
-// { employees, quoteOnly:true } -> só o total mensal, sem gravar nada.
+// { employees, quoteOnly:true } -> plano, faixa e total mensal, sem gravar nada.
 // { company, name, email, phone, employees, companies, message } ->
 // registra a proposta e coloca na fila de suporte para a equipe negociar.
-// O valor unitário nunca sai daqui: a resposta traz somente o total.
+// A fórmula interna não sai daqui: a resposta traz plano, faixa e total.
 const { cors } = require("../lib/efi");
 const { quoteForEmployees, createProposal } = require("../lib/pricing");
 
@@ -35,6 +35,7 @@ module.exports = async (req, res) => {
         employees: quote.employees,
         tier: quote.tier,
         planName: quote.planName,
+        rangeLabel: quote.rangeLabel,
         companiesLimit: quote.companies,
         amount: quote.amount,
         amountCents: quote.amountCents,
